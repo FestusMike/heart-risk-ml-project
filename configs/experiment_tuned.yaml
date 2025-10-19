@@ -1,0 +1,16 @@
+cv_folds: 5
+scoring_primary: roc_auc
+columns:
+  numeric: [age, trestbps, chol, thalach, oldpeak]
+  categorical: [sex, cp, fbs, restecg, exang, slope, ca, thal]
+tuning:
+  lr:
+    C: [0.1, 0.3, 1.0, 3.0, 10.0]
+  lda:
+    shrinkage: [null, auto]
+    solver: [svd, lsqr]
+  knn:
+    n_neighbors: [3,5,7,9,11,15]
+    weights: [uniform, distance]
+    metric: [minkowski]
+    p: [1,2]

@@ -1,0 +1,6 @@
+dataset_name: Heart Disease
+source_url: https://archive-beta.ics.uci.edu/dataset/45/heart%2Bdisease/files
+target: "num"
+test_size: 0.2
+random_state: 42
+stratify: true

@@ -1,0 +1,20 @@
+cv_folds: 5
+scoring_primary: roc_auc
+scoring_secondary: [f1, accuracy]
+columns:
+  numeric: [age, trestbps, chol, thalach, oldpeak]
+  categorical: [sex, cp, fbs, restecg, exang, slope, ca, thal]
+preprocessing:
+  impute_numeric: median
+  impute_categorical: most_frequent
+  scale_numeric: standard
+models:
+  lr:
+    type: logistic_regression
+    params: { C: 1.0, penalty: l2, solver: liblinear, class_weight: balanced }
+  lda:
+    type: lda
+    params: { solver: svd }
+  knn:
+    type: knn
+    params: { n_neighbors: 5, weights: distance, metric: minkowski }
